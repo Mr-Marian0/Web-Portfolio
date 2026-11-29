@@ -57,7 +57,9 @@ export function setupContactForm() {
         status.dataset.state = "success";
         form.reset();
       })
-      .catch(() => {
+      .catch((err) => {
+        // EmailJS rejects with { status, text }; log it so the real cause is visible in DevTools
+        console.error("Contact form send failed:", err?.status, err?.text || err);
         status.textContent = "Something went wrong. Please email me directly instead.";
         status.dataset.state = "error";
       })

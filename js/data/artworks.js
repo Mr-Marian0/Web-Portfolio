@@ -1,33 +1,57 @@
 /*
-  ARTWORK LIST — this is the file to edit when adding your art.
+  ARTWORK LIST. This is the file to edit when adding your art.
 
-  1. Drop the image into  image/art/   (jpg, png, webp, or svg all work)
-  2. Add (or edit) an entry below:
-       src       path to the image
+  1. Drop the image into the folder that matches what it is:
+       image/art/sketches/       rough drawings, studies, gesture work
+       image/art/illustration/   finished colored pieces, anime, characters
+       image/art/posters/        posters and layouts with text
+       image/art/logos/          logos, brand marks, icons
+     (jpg, png, webp, or svg all work)
+
+  2. Add a line below:
+       src       path to the image. The folder sets its gallery filter.
        title     shown in the gallery caption and the viewer
-       category  "traditional" | "digital" | "design"   (drives the gallery filters)
-       medium    short note: "Graphite on paper", "Photoshop", "Krita"…
+       medium    the app you used: "Procreate", "Photoshop", "Ibis Paint"...
        featured  true = also shown in the art carousel inside the Skills section
 
-  The entries below point at placeholder SVGs; swap each src for your real file.
-  Any image size or orientation works — the gallery keeps the original proportions.
+  The entries below point at placeholder SVGs. Swap each src for your real file.
+  Any image size or orientation works. The gallery keeps the original proportions.
 */
-export const artworks = [
-  { src: "image/art/art-01.svg", title: "Figure study", category: "traditional", medium: "Graphite on paper", featured: true },
-  { src: "image/art/art-03.svg", title: "Character concept", category: "digital", medium: "Digital painting", featured: true },
-  { src: "image/art/art-02.svg", title: "One-point perspective", category: "traditional", medium: "Pencil & ruler", featured: true },
-  { src: "image/art/art-04.svg", title: "Digital illustration", category: "digital", medium: "Photoshop", featured: true },
-  { src: "image/art/art-05.svg", title: "Logo exploration", category: "design", medium: "Vector", featured: true },
-  { src: "image/art/art-06.svg", title: "Gesture sketches", category: "traditional", medium: "Ink on paper" },
-  { src: "image/art/art-07.svg", title: "Icon set", category: "design", medium: "Vector" },
-  { src: "image/art/art-08.svg", title: "UI concept", category: "design", medium: "UI / UX", featured: true },
-  { src: "image/art/art-09.svg", title: "Storyboard", category: "traditional", medium: "Pencil thumbnails" },
-  { src: "image/art/art-10.svg", title: "Color study", category: "digital", medium: "Krita" },
+const list = [
+  // sketches
+  { src: "image/art/sketches/art-01.svg", title: "Figure study", medium: "Digital sketch", featured: true },
+  { src: "image/art/sketches/art-02.svg", title: "Perspective study", medium: "Digital sketch", featured: true },
+  { src: "image/art/sketches/art-06.svg", title: "Gesture sketches", medium: "Digital sketch" },
+  { src: "image/art/sketches/art-09.svg", title: "Storyboard", medium: "Thumbnails" },
+
+  // illustration
+  { src: "image/art/illustration/chainsaw_man.png", title: "Anime illustration", medium: "Krita" },
+  { src: "image/art/illustration/JJK.png", title: "Anime illustration", medium: "Krita" },
+  { src: "image/art/illustration/king2.png", title: "Anime illustration", medium: "Krita" },
+  { src: "image/art/illustration/LEE.png", title: "Anime illustration", medium: "Krita" },
+  { src: "image/art/illustration/Naoya.png", title: "Random illustration", medium: "Krita" },
+
+  // posters
+  { src: "image/art/posters/house.png", title: "Open House Poster", medium: "Canva", featured: true },
+  { src: "image/art/posters/maki.png", title: "Anime poster", medium: "Krita, Canva", featured: true },
+  { src: "image/art/posters/opm.png", title: "Anime poster", medium: "Krita, Canva", featured: true },
+  { src: "image/art/posters/sukuna.png", title: "Anime poster", medium: "Krita, Canva", featured: true },
+
+  // logos
+  { src: "image/art/logos/art-05.svg", title: "Logo exploration", medium: "Vector", featured: true },
+  { src: "image/art/logos/art-07.svg", title: "Icon set", medium: "Vector" },
 ];
 
 export const artCategories = [
   { key: "all", label: "All work" },
-  { key: "traditional", label: "Traditional" },
-  { key: "digital", label: "Digital" },
-  { key: "design", label: "Design" },
+  { key: "sketches", label: "Sketches" },
+  { key: "illustration", label: "Illustration" },
+  { key: "posters", label: "Posters" },
+  { key: "logos", label: "Logos" },
 ];
+
+// The folder name right after image/art/ becomes the category.
+export const artworks = list.map((art) => ({
+  ...art,
+  category: art.category || art.src.split("/")[2],
+}));
