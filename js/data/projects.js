@@ -4,6 +4,13 @@
 */
 export const projects = [
   {
+    jobType: "DataFurnace",
+    image: "image/projects/dataFurnace1.png",
+    additionalImage: ["image/projects/dataFurnace2.png", "image/projects/dataFurnace3.png", "image/projects/dataFurnace4.png", "image/projects/dataFurnace5.png"],
+    description: "Drop in a messy Excel, Word, or PDF file and get a clean table back. It finds the real header row, removes titles, notes, and totals, and fixes typos. You can undo every fix. Click a column to see it as a graph, or drag several into the graph box to combine them. Everything runs in your browser, so your file never gets uploaded.",
+    toolsUsed: ["html", "css", "javascript", "nodejs", "python", "git", "github"],
+  },
+  {
     jobType: "Motion Maktaba",
     image: "image/projects/MotionMaktaba1.png",
     additionalImage: ["image/projects/MotionMaktaba2.png", "image/projects/MotionMaktaba3.png", "image/projects/MotionMaktaba4.png", "image/projects/MotionMaktaba5.png"],
