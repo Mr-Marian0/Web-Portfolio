@@ -75,7 +75,7 @@
   width: 34px;
   height: 34px;
   color: var(--bp-text);
-  background: rgba(14, 20, 32, 0.7);
+  background: var(--bp-glass);
   border: 1px solid var(--bp-border);
   backdrop-filter: blur(6px);
   opacity: 0;

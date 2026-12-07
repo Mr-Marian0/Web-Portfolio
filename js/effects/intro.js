@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "./motion.js";
      a split mask that uncovers the page                              (950 → 1750ms)
   3. html.is-ready flips on as the shutters open, which triggers the
      staggered hero reveal in CSS (masked headline lines, photo wipe,
-     scribble underline drawing itself, callouts)
+     ruler measuring the name, callouts)
 */
 export function runIntro() {
   const root = document.documentElement;

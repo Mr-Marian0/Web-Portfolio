@@ -85,6 +85,55 @@ export function initGallery() {
   layout(visible);
   items.forEach((it) => observeReveal(it.el));
 
+  /* ---- collapse / show all ------------------------------------------- */
+  const moreBtn = document.getElementById("galleryMore");
+  const moreWrap = moreBtn?.parentElement;
+  let expanded = false;
+
+  // hide the button when the current filter already fits in the window
+  function syncMore() {
+    if (!moreBtn || expanded) return;
+    board.classList.add("is-collapsed");
+    const fits = board.scrollHeight <= board.clientHeight + 4;
+    moreWrap.hidden = fits;
+    board.classList.toggle("is-fits", fits);
+  }
+
+  function setExpanded(open) {
+    expanded = open;
+    moreBtn.setAttribute("aria-expanded", String(open));
+    moreBtn.textContent = open ? "Show less" : `Show all (${visible.length})`;
+    if (open) {
+      const from = board.clientHeight;
+      board.classList.remove("is-collapsed");
+      const to = board.scrollHeight;
+      if (prefersReducedMotion) return;
+      board.style.maxHeight = `${from}px`;
+      board.classList.add("is-expanding");
+      requestAnimationFrame(() => (board.style.maxHeight = `${to}px`));
+      const done = (e) => {
+        if (e.target !== board) return; // ignore transitions bubbling up from tiles
+        board.removeEventListener("transitionend", done);
+        board.classList.remove("is-expanding");
+        board.style.maxHeight = "";
+      };
+      board.addEventListener("transitionend", done);
+    } else {
+      board.classList.add("is-collapsed");
+      board.closest("section")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      syncMore();
+    }
+  }
+
+  if (moreBtn) {
+    moreBtn.textContent = `Show all (${visible.length})`;
+    moreBtn.addEventListener("click", () => setExpanded(!expanded));
+    requestAnimationFrame(syncMore);
+    window.addEventListener("resize", syncMore);
+    // lazy images change the board height as they arrive
+    board.querySelectorAll("img").forEach((img) => img.addEventListener("load", syncMore, { once: true }));
+  }
+
   window.addEventListener("resize", () => {
     if (colCount() !== currentCols) layout(visible);
   });
@@ -177,6 +226,14 @@ export function initGallery() {
         { duration: quick || 760, delay: quick ? 0 : 180 + i * 80, easing: EASE, fill: "backwards" }
       );
     });
+
+    if (moreBtn) {
+      if (expanded) moreBtn.textContent = "Show less";
+      else {
+        moreBtn.textContent = `Show all (${visible.length})`;
+        syncMore();
+      }
+    }
 
     setTimeout(() => (busy = false), quick ? 0 : 400);
   }

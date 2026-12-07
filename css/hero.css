@@ -46,25 +46,102 @@
   position: relative;
 }
 
-/* hand-drawn underline that draws itself after the intro */
-.hero-scribble {
-  position: absolute;
-  left: -2%;
-  bottom: -0.22em;
-  width: 104%;
-  height: 0.32em;
-  overflow: visible;
-  fill: none;
-  stroke: var(--bp-accent-text);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+/* ---- ruler under the name ------------------------------------------
+   Ticks hang from a baseline like a ruler laid under the letters: minor
+   every 8px, mid every 40px, major every 80px with its px number. JS sizes
+   it to the name (--ruler-w), wipes it in left to right with the needle
+   (--p, 0 to 1), then lets the needle follow the pointer. */
+.hero-copy h1 {
+  margin-bottom: 0.15em;
 }
 
-.is-ready .hero-scribble {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.1s var(--ease-in-out) 1.15s;
+.hero-ruler {
+  --ruler-w: 0px;
+  --p: 0;
+  --tick: var(--bp-accent-text);
+  --tick-soft: color-mix(in srgb, var(--bp-accent-text) 45%, transparent);
+  position: relative;
+  width: var(--ruler-w);
+  height: 3.1rem;
+  margin-bottom: var(--space-4);
+  user-select: none;
+}
+
+.hero-ruler__scale,
+.hero-ruler__nums {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+}
+
+.hero-ruler__scale {
+  height: 17px;
+  background:
+    linear-gradient(var(--tick), var(--tick)) top left / 100% 1px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) top right / 1px 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 80px) top left / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick-soft) 0 1px, transparent 1px 40px) top left / 100% 10px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick-soft) 0 1px, transparent 1px 8px) top left / 100% 5px no-repeat;
+}
+
+.hero-ruler__nums span {
+  position: absolute;
+  top: 19px;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--bp-muted-soft);
+}
+
+.hero-ruler__nums span:first-child {
+  translate: 0 0;
+}
+
+/* needle: accent hairline with a live px readout under it */
+.hero-ruler__needle {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 1px;
+  height: 26px;
+  background: var(--bp-accent);
+  translate: calc(var(--x, 0) * 1px) 0;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.hero-ruler__needle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3px;
+  border: 3.5px solid transparent;
+  border-top: 5px solid var(--bp-accent);
+  border-bottom: 0;
+}
+
+.hero-ruler__readout {
+  position: absolute;
+  top: 31px;
+  left: 0;
+  translate: -50% 0;
+  padding: 0.05em 0.45em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--bp-accent-text);
+  background: var(--bp-bg);
+  border: 1px solid var(--bp-border);
+}
+
+.hero-ruler__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-ruler.is-live .hero-ruler__needle {
+  opacity: 1;
 }
 
 .hero-actions {
@@ -111,38 +188,215 @@
 }
 
 /* ==========================================================================
-   Marquee — two scroll-linked bands sliding in opposite directions
+   SOFTWARE PROJECTS strip: looping project logos, hover expands a tile
    ========================================================================== */
-.marquee {
+.project-marquee {
   position: relative;
   z-index: 1;
-  overflow: hidden;
-  padding: var(--space-5) 0 var(--space-7);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.2rem, 6vw, 4.6rem);
-  line-height: 1.05;
+  display: flex;
+  align-items: stretch;
+  margin: var(--space-5) 0 var(--space-7);
+  border-top: 1px solid var(--bp-border);
+  border-bottom: 1px solid var(--bp-border);
+  background: var(--bp-bg-alt);
+}
+
+.project-marquee__label {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 var(--space-5);
+  border-right: 1px solid var(--bp-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
-  user-select: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  color: var(--bp-muted);
+  max-width: 9.5rem;
 }
 
-.marquee__track {
-  white-space: nowrap;
-  color: var(--bp-panel-hover);
-  will-change: translate;
+.project-marquee__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-.marquee__track span {
-  display: inline-block;
-  margin-left: -20%;
+.project-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: project-marquee var(--marquee-dur, 40s) linear infinite;
 }
 
-.marquee__track--outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--bp-trace);
+.project-marquee__viewport:has(:focus-visible) .project-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes project-marquee {
+  to {
+    transform: translateX(calc(var(--loop-w, 50%) * -1));
+  }
+}
+
+.project-marquee__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  list-style: none;
+}
+
+/* ---- tile: logo plate + info panel that opens sideways ----------------- */
+.project-tile {
+  display: flex;
+  align-items: stretch;
+  height: 72px;
+  padding: 0;
+  border: 1px solid var(--bp-border);
+  border-radius: var(--radius-sharp);
+  background: var(--bp-panel);
+  overflow: hidden;
+  text-align: left;
+  transition: border-color var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease);
+}
+
+.project-tile__plate {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--space-4);
+  background: var(--plate);
+}
+
+.project-tile__plate img {
+  display: block;
+  height: 52px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+.project-tile__info {
+  flex: none;
+  width: 0;
+  overflow: hidden;
+  transition: width 0.55s var(--ease-in-out);
+}
+
+.project-tile__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 15rem;
+  height: 100%;
+  padding: 0 var(--space-4);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+
+.project-tile__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--bp-text);
+}
+
+.project-tile__line {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--bp-muted);
+}
+
+/* hover rules only on real pointers: a tap on a phone leaves :hover stuck,
+   which would keep the strip paused after the modal closes */
+@media (hover: hover) {
+  .project-marquee__viewport:hover .project-marquee__track {
+    animation-play-state: paused;
+  }
+
+  /* hovering the strip dims every tile except the one under the pointer */
+  .project-marquee__viewport:hover .project-tile {
+    opacity: 0.55;
+  }
+
+  .project-marquee__viewport .project-tile:hover {
+    opacity: 1;
+    border-color: var(--bp-accent);
+  }
+
+  .project-tile:hover .project-tile__info {
+    width: 15rem;
+  }
+
+  .project-tile:hover .project-tile__inner {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
+}
+
+.project-marquee__viewport .project-tile:focus-visible {
+  border-color: var(--bp-accent);
+}
+
+.project-tile:focus-visible .project-tile__info {
+  width: 15rem;
+}
+
+.project-tile:focus-visible .project-tile__inner {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.project-tile:focus-visible {
+  outline: 1px solid var(--bp-focus);
+  outline-offset: 2px;
+}
+
+/* phones: label sits above the strip */
+@media (max-width: 720px) {
+  .project-marquee {
+    flex-direction: column;
+  }
+
+  .project-marquee__label {
+    max-width: none;
+    padding: var(--space-2) var(--space-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--bp-border);
+  }
+
+  .project-tile {
+    height: 60px;
+  }
+
+  .project-tile__plate img {
+    height: 42px;
+  }
+}
+
+/* reduced motion: no loop, just a row you can scroll sideways */
+@media (prefers-reduced-motion: reduce) {
+  .project-marquee__viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .project-marquee__track {
+    animation: none;
+  }
+
+  .project-marquee__list[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .hero-lede {

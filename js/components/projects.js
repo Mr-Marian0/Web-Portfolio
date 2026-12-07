@@ -1,5 +1,9 @@
 import { projects } from "../data/projects.js";
 import { tools } from "../data/icons.js";
+import { logos } from "../data/logos.js";
+
+// line icon if there is one, otherwise the real brand logo (e.g. supabase)
+const toolIcon = (key) => tools[key] || logos[key] || "";
 import { prefersReducedMotion } from "../effects/motion.js";
 
 /* ==========================================================================
@@ -11,7 +15,7 @@ export function renderProjects() {
   const total = String(projects.length).padStart(2, "0");
 
   projects.forEach((project, index) => {
-    const toolIcons = project.toolsUsed.map((key) => tools[key] || "").join("");
+    const toolIcons = project.toolsUsed.map(toolIcon).join("");
     const sheet = String(index + 1).padStart(2, "0");
 
     const card = document.createElement("article");
@@ -24,7 +28,7 @@ export function renderProjects() {
       </div>
       <div class="project-card__body">
         <h3>${project.jobType}</h3>
-        <p>${project.description.length > 110 ? project.description.slice(0, 110) + "…" : project.description}</p>
+        <p>${project.description}</p>
         <div class="project-card__tools" aria-hidden="true">${toolIcons}</div>
         <div class="project-card__actions">
           <button class="project-card__cta" data-index="${index}" type="button">Read more <span aria-hidden="true">→</span></button>
@@ -37,6 +41,32 @@ export function renderProjects() {
 
   grid.querySelectorAll(".project-card__cta").forEach((btn) => {
     btn.addEventListener("click", () => openModal(parseInt(btn.dataset.index, 10)));
+  });
+
+  setupProjectMore(grid);
+}
+
+/* collapsed to one row; "Show all projects" opens the rest */
+function setupProjectMore(grid) {
+  const btn = document.getElementById("projectMore");
+  if (!btn) return;
+  const label = () => `Show all projects (${projects.length})`;
+  btn.textContent = label();
+
+  // hide the button when every card already fits in the collapsed row
+  const sync = () => {
+    if (!grid.classList.contains("is-collapsed")) return;
+    const hidden = [...grid.children].some((c) => getComputedStyle(c).display === "none");
+    btn.parentElement.hidden = !hidden;
+  };
+  sync();
+  window.addEventListener("resize", sync);
+
+  btn.addEventListener("click", () => {
+    const open = grid.classList.toggle("is-collapsed") === false;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Show fewer" : label();
+    if (!open) grid.closest("section")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   });
 }
 
@@ -72,7 +102,7 @@ function trapFocus(e, container) {
   }
 }
 
-function openModal(projectIndex) {
+export function openModal(projectIndex) {
   const project = projects[projectIndex];
   const modal = document.getElementById("imageModal");
   const modalImage = document.getElementById("modalImage");
@@ -85,7 +115,7 @@ function openModal(projectIndex) {
   modalImage.alt = `Screenshot from ${project.jobType}`;
   document.getElementById("modalDescription").textContent = project.description;
   document.getElementById("modalToolsList").innerHTML = project.toolsUsed
-    .map((key, i) => `<span class="tool-chip" style="--i:${i}">${tools[key] || ""}${key}</span>`)
+    .map((key, i) => `<span class="tool-chip" style="--i:${i}">${toolIcon(key)}${key}</span>`)
     .join("");
 
   const modalLink = document.getElementById("modalLink");

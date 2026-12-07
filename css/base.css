@@ -18,6 +18,14 @@
   --bp-trace: #3d6e8c;
   --bp-border: rgba(122, 162, 204, 0.22);
   --bp-focus: #ffb08a;
+  --bp-on-accent: #1a0d06;
+  --bp-glass: rgba(14, 20, 32, 0.78);
+  --bp-glass-strong: rgba(11, 16, 25, 0.92);
+  --bp-scrim: rgba(6, 9, 15, 0.82);
+  --bp-lightbox: rgba(6, 9, 15, 0.94);
+  --bp-bar: rgba(122, 162, 204, 0.18);
+  --bp-grid-glow: rgba(140, 186, 230, 0.32);
+  --bp-success: #7bd88f;
 
   /* type */
   --font-display: "Space Grotesk", "Segoe UI", sans-serif;
@@ -51,6 +59,33 @@
   --dur-3: 0.9s;
 }
 
+/* Day theme: the same blueprint, drawn on drafting paper.
+   Set on <html data-theme="light"> by the inline script in index.html. */
+:root[data-theme="light"] {
+  --bp-bg: #f4f1e9;
+  --bp-bg-alt: #ebe7dc;
+  --bp-panel: #fbf9f4;
+  --bp-panel-hover: #f0ebe0;
+  --bp-grid: rgba(40, 80, 130, 0.08);
+  --bp-grid-strong: rgba(40, 80, 130, 0.18);
+  --bp-text: #16202d;
+  --bp-muted: #4c5d71;
+  --bp-muted-soft: #74849a;
+  --bp-accent: #ec5a2c;
+  --bp-accent-dim: rgba(236, 90, 44, 0.12);
+  --bp-accent-text: #b13d14;
+  --bp-trace: #86a7c0;
+  --bp-border: rgba(40, 80, 130, 0.22);
+  --bp-focus: #c2461b;
+  --bp-glass: rgba(251, 249, 244, 0.82);
+  --bp-glass-strong: rgba(244, 241, 233, 0.94);
+  --bp-scrim: rgba(22, 32, 45, 0.45);
+  --bp-lightbox: rgba(244, 241, 233, 0.96);
+  --bp-bar: rgba(40, 80, 130, 0.15);
+  --bp-grid-glow: rgba(40, 90, 150, 0.3);
+  --bp-success: #1d7233;
+}
+
 /* ==========================================================================
    Reset
    ========================================================================== */
@@ -63,6 +98,10 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 body {
@@ -146,7 +185,7 @@ p {
   left: var(--space-4);
   z-index: 999;
   background: var(--bp-accent);
-  color: #1a0d06;
+  color: var(--bp-on-accent);
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 600;
@@ -177,6 +216,17 @@ p {
   .grid-overlay {
     will-change: background-position;
   }
+}
+
+/* js/effects/gridWarp.js draws the grid on a canvas so it can bend */
+.grid-overlay--canvas {
+  background-image: none;
+}
+
+.grid-overlay canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 /* ==========================================================================
@@ -274,7 +324,7 @@ p {
 
 .btn--primary {
   background: var(--bp-accent);
-  color: #1a0d06;
+  color: var(--bp-on-accent);
   border: 1px solid var(--bp-accent);
 }
 
@@ -312,7 +362,7 @@ p {
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-5);
-  background: rgba(14, 20, 32, 0.82);
+  background: var(--bp-glass);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bp-border);
 }
@@ -447,6 +497,66 @@ p {
 
 .nav-toggle {
   display: none;
+  order: 3;
+}
+
+/* links and theme switch sit together on the right */
+.site-nav nav {
+  order: 1;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Theme toggle (night / day)
+   ========================================================================== */
+.theme-toggle {
+  order: 2;
+  margin-left: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--bp-text);
+  background: transparent;
+  border: 1px solid var(--bp-border);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--bp-accent);
+  color: var(--bp-accent-text);
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s var(--ease-back), opacity 0.3s var(--ease);
+}
+
+.theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+:root[data-theme="light"] .theme-toggle__sun {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-theme="light"] .theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+/* the new theme is revealed by a circle growing from the button (theme.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ==========================================================================

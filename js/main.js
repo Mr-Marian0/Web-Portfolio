@@ -16,6 +16,10 @@ import { renderProjects, setupProjectModal } from "./components/projects.js";
 import { setupNav } from "./components/nav.js";
 import { setupContactForm } from "./components/contactForm.js";
 import { renderHeroReel } from "./components/heroReel.js";
+import { renderProjectMarquee } from "./components/projectMarquee.js";
+import { setupHeroRuler } from "./effects/heroRuler.js";
+import { setupGridWarp } from "./effects/gridWarp.js";
+import { setupThemeToggle } from "./components/theme.js";
 
 function boot() {
   renderHeroReel();
@@ -23,11 +27,15 @@ function boot() {
   renderSoftSkills();
   initGallery();
   renderProjects();
+  renderProjectMarquee();
   setupProjectModal();
   setupNav();
+  setupThemeToggle();
   setupContactForm();
   setupReveal();
   setupParallax();
+  setupHeroRuler();
+  setupGridWarp();
   runIntro();
 }
 

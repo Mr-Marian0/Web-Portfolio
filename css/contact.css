@@ -100,7 +100,7 @@
 }
 
 .form-status[data-state="success"] {
-  color: #7bd88f;
+  color: var(--bp-success);
 }
 
 .form-status[data-state="error"] {

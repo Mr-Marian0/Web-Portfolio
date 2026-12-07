@@ -121,8 +121,8 @@
     clip-path: none !important;
   }
 
-  .hero-scribble {
-    stroke-dashoffset: 0;
+  .hero-ruler {
+    --p: 1 !important;
   }
 
   .scroll-cue span,

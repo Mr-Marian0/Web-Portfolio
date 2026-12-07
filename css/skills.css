@@ -368,7 +368,7 @@
 .spec-tile__bar {
   margin-top: auto;
   height: 2px;
-  background: rgba(122, 162, 204, 0.18);
+  background: var(--bp-bar);
   position: relative;
   overflow: hidden;
 }

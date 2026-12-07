@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-5);
-  background: rgba(6, 9, 15, 0.82);
+  background: var(--bp-scrim);
   backdrop-filter: blur(4px);
 }
 
@@ -237,7 +237,7 @@
   border-bottom: 1px solid var(--bp-border);
   position: sticky;
   top: 0;
-  background: rgba(11, 16, 25, 0.92);
+  background: var(--bp-glass-strong);
   backdrop-filter: blur(6px);
 }
 

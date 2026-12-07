@@ -13,8 +13,43 @@ import { projects } from "./projects.js";
 
 export const hardSkillGroups = [
   {
-    id: "art",
+    id: "programming",
     code: "A",
+    icon: "programming-software",
+    title: "Programming & Software Development",
+    blurb: "I build websites, local-server systems, Android apps, and 2D games. Click a tool to see how I used it.",
+    fit: "cover",
+    wide: true,
+    slides: projects.flatMap((p) =>
+      [p.image, ...p.additionalImage].slice(0, 2).map((src) => ({ src, caption: p.jobType }))
+    ),
+    tools: true,
+    lists: [
+      {
+        label: "Domain knowledge",
+        items: [
+          "Full-stack Development",
+          "Database Management",
+          "Algorithms",
+          "Software Architecture",
+          "Debugging",
+          "Version Control (Git)",
+          "API Integration",
+          "Software Documentation",
+          "Software Testing",
+          "2D Game Development",
+          "Game Design",
+          "Prompt Engineering",
+          "OOP",
+          "Data Structures",
+          "Android Development",
+        ],
+      },
+    ],
+  },
+  {
+    id: "art",
+    code: "B",
     icon: "paintbrush", // animated icon in image/lottie/
     title: "Traditional & Digital Art",
     blurb: "I start with pencil and paper, then bring those drawing skills into illustration, animation, and UI design.",
@@ -45,7 +80,7 @@ export const hardSkillGroups = [
   },
   {
     id: "hardware",
-    code: "B",
+    code: "C",
     icon: "pc",
     title: "Hardware, Networking & Systems",
     blurb: "My Computer Engineering side. I work with circuit boards, wiring, and networks, and I keep computers running.",
@@ -71,41 +106,6 @@ export const hardSkillGroups = [
           "PC Maintenance",
           "Internet of Things (IoT)",
           "Embedded Systems",
-        ],
-      },
-    ],
-  },
-  {
-    id: "programming",
-    code: "C",
-    icon: "programming-software",
-    title: "Programming & Software Development",
-    blurb: "I build websites, local-server systems, Android apps, and 2D games. Click a tool to see how I used it.",
-    fit: "cover",
-    wide: true,
-    slides: projects.flatMap((p) =>
-      [p.image, ...p.additionalImage].slice(0, 2).map((src) => ({ src, caption: p.jobType }))
-    ),
-    tools: true,
-    lists: [
-      {
-        label: "Domain knowledge",
-        items: [
-          "Full-stack Development",
-          "Database Management",
-          "Algorithms",
-          "Software Architecture",
-          "Debugging",
-          "Version Control (Git)",
-          "API Integration",
-          "Software Documentation",
-          "Software Testing",
-          "2D Game Development",
-          "Game Design",
-          "Prompt Engineering",
-          "OOP",
-          "Data Structures",
-          "Android Development",
         ],
       },
     ],
