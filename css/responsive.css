@@ -75,9 +75,25 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* filters: one row that scrolls sideways instead of wrapping into a
+     broken two-line pill */
   .gallery-filters {
     width: 100%;
-    justify-content: space-between;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gallery-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-filter {
+    flex: none;
+    white-space: nowrap;
   }
 
   .nav-list {

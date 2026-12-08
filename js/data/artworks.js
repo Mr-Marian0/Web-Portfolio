@@ -14,6 +14,9 @@
        medium    the app you used: "Procreate", "Photoshop", "Ibis Paint"...
        featured  true = also shown in the art carousel inside the Skills section
 
+  3. Run  python tools/optimize-images.py  to make the fast web copies
+     (image/web/). Skip it and the site still works, just slower on phones.
+
   The entries below point at placeholder SVGs. Swap each src for your real file.
   Any image size or orientation works. The gallery keeps the original proportions.
 */

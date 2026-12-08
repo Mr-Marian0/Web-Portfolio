@@ -1,3 +1,4 @@
+import { webImage } from "../data/media.js";
 import { artworks, artCategories } from "../data/artworks.js";
 import { openLightbox } from "./lightbox.js";
 import { observeReveal } from "../effects/reveal.js";
@@ -37,8 +38,8 @@ export function initGallery() {
     el.style.setProperty("--i", i % 3);
     el.innerHTML = `
       <button class="gallery-item__frame" type="button" aria-label="View “${art.title}” larger">
-        <img class="gallery-item__base" src="${art.src}" alt="" loading="lazy" draggable="false">
-        <img class="gallery-item__color" src="${art.src}" alt="${art.title}" loading="lazy" draggable="false">
+        <img class="gallery-item__base" src="${webImage(art.src, "sm")}" alt="" loading="lazy" draggable="false">
+        <img class="gallery-item__color" src="${webImage(art.src, "sm")}" alt="${art.title}" loading="lazy" draggable="false">
         <span class="gallery-item__caption" aria-hidden="true">
           <span class="gallery-item__title">${art.title}</span>
           <span class="gallery-item__medium">${art.medium || ""}</span>
@@ -161,8 +162,17 @@ export function initGallery() {
   function moveIndicator() {
     const active = buttons.find((b) => b.dataset.key === activeKey);
     if (!active) return;
+    // follow the button in both directions, so it stays right even if the
+    // filters ever wrap onto a second row
     indicator.style.width = `${active.offsetWidth}px`;
-    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+    indicator.style.height = `${active.offsetHeight}px`;
+    indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+
+    // phones: the filter row scrolls sideways; bring the active one into view
+    if (filtersEl.scrollWidth > filtersEl.clientWidth) {
+      const left = active.offsetLeft - (filtersEl.clientWidth - active.offsetWidth) / 2;
+      filtersEl.scrollTo({ left: Math.max(0, left) });
+    }
   }
   requestAnimationFrame(moveIndicator);
   window.addEventListener("resize", moveIndicator);

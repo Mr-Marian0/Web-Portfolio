@@ -1,3 +1,4 @@
+import { webImage } from "../data/media.js";
 import { projects } from "../data/projects.js";
 import { tools } from "../data/icons.js";
 import { logos } from "../data/logos.js";
@@ -24,7 +25,7 @@ export function renderProjects() {
     card.innerHTML = `
       <div class="project-card__media" data-mask>
         <span class="project-card__sheet">Sheet ${sheet}/${total}</span>
-        <img src="${project.image}" alt="Screenshot from ${project.jobType}" loading="lazy" data-parallax="0.06" data-parallax-max="24">
+        <img src="${webImage(project.image, "sm")}" alt="Screenshot from ${project.jobType}" loading="lazy" data-parallax="0.06" data-parallax-max="24">
       </div>
       <div class="project-card__body">
         <h3>${project.jobType}</h3>
@@ -111,7 +112,7 @@ export function openModal(projectIndex) {
   lastFocusedElement = document.activeElement;
 
   document.getElementById("modalTitle").textContent = project.jobType;
-  modalImage.src = project.image;
+  modalImage.src = webImage(project.image);
   modalImage.alt = `Screenshot from ${project.jobType}`;
   document.getElementById("modalDescription").textContent = project.description;
   document.getElementById("modalToolsList").innerHTML = project.toolsUsed
@@ -130,7 +131,7 @@ export function openModal(projectIndex) {
   modalThumbnails.innerHTML = "";
   [project.image, ...project.additionalImage].forEach((src, idx) => {
     const thumb = document.createElement("img");
-    thumb.src = src;
+    thumb.src = webImage(src, "sm");
     thumb.alt = `View ${idx + 1} of ${project.jobType}`;
     thumb.className = "modal-thumb" + (idx === 0 ? " active" : "");
     thumb.loading = "lazy";
@@ -159,7 +160,7 @@ function selectThumb(src, thumb) {
   if (thumb.classList.contains("active")) return;
   const image = document.getElementById("modalImage");
   const frame = image.parentElement;
-  image.src = src;
+  image.src = webImage(src);
   frame.classList.remove("is-swapping");
   void frame.offsetWidth;
   frame.classList.add("is-swapping");

@@ -7,6 +7,7 @@
     components/  UI pieces: skill cards, carousel, tool grid, gallery, viewer…
     effects/     motion: intro, scroll reveal, parallax, shared easing
 */
+import { setupImageFallback } from "./data/media.js";
 import { runIntro } from "./effects/intro.js";
 import { setupReveal } from "./effects/reveal.js";
 import { setupParallax } from "./effects/parallax.js";
@@ -22,6 +23,7 @@ import { setupGridWarp } from "./effects/gridWarp.js";
 import { setupThemeToggle } from "./components/theme.js";
 
 function boot() {
+  setupImageFallback();
   renderHeroReel();
   renderSkillDeck();
   renderSoftSkills();

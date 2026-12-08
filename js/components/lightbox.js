@@ -1,3 +1,4 @@
+import { webImage, originalImage } from "../data/media.js";
 import { prefersReducedMotion, EASE, EASE_IN, EASE_IN_OUT } from "../effects/motion.js";
 
 /*
@@ -143,11 +144,16 @@ function fillCaption() {
 }
 
 async function loadInto(img, src) {
-  img.src = src;
+  const web = webImage(src, "full");
+  img.src = web;
   try {
     await img.decode();
   } catch {
-    /* broken image: still open the viewer */
+    // no web copy yet: use the original (the global fallback may already have)
+    const orig = originalImage(web);
+    if (!orig) return; // broken image: still open the viewer
+    if (img.getAttribute("src") !== orig) img.src = orig;
+    await img.decode().catch(() => {});
   }
 }
 

@@ -1,3 +1,4 @@
+import { webImage } from "../data/media.js";
 import { artworks } from "../data/artworks.js";
 import { projects } from "../data/projects.js";
 import { openLightbox } from "./lightbox.js";
@@ -50,7 +51,7 @@ function buildColumn(pieces, reverse) {
       // not lazy: the reel clips its images (overflow hidden), and browsers
       // won't start a lazy image they think is out of view, so pieces would
       // scroll in blank. The copy set reuses the same cached files.
-      item.innerHTML = `<img src="${piece.src}" alt="" decoding="async">`;
+      item.innerHTML = `<img src="${webImage(piece.src, "sm")}" alt="" decoding="async">`;
       item.addEventListener("click", () => {
         const img = item.querySelector("img");
         openLightbox(pieces, i, (n) => (n === i ? img : null));

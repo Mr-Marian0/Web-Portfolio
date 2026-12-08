@@ -1,3 +1,4 @@
+import { webImage } from "../data/media.js";
 import { prefersReducedMotion, EASE, EASE_IN_OUT } from "../effects/motion.js";
 
 /*
@@ -32,8 +33,8 @@ export function createCarousel({ slides, label, fit = "cover", interval = 5200, 
         .map(
           (s, i) => `
         <figure class="carousel__slide${i === 0 ? " is-active" : ""}" role="group" aria-roledescription="slide"
-                aria-label="${i + 1} of ${slides.length}" style="--bg:url('${new URL(s.src, document.baseURI).href}')" ${i === 0 ? "" : 'aria-hidden="true"'}>
-          <img src="${s.src}" alt="${s.caption}" ${i === 0 ? "" : 'loading="lazy"'} draggable="false">
+                aria-label="${i + 1} of ${slides.length}" style="--bg:url('${new URL(webImage(s.src, "sm"), document.baseURI).href}')" ${i === 0 ? "" : 'aria-hidden="true"'}>
+          <img src="${webImage(s.src, "sm")}" alt="${s.caption}" ${i === 0 ? "" : 'loading="lazy"'} draggable="false">
         </figure>`
         )
         .join("")}
